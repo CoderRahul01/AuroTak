@@ -1,0 +1,3 @@
+## 2024-05-23 - Heavy Operations in Build Method
+**Learning:** Performing data processing (like sorting a list from Hive) inside a widget's `build` method causes significant performance degradation as it runs on every frame/rebuild.
+**Action:** Move data fetching and processing to `initState` for StatefulWidgets or use a dedicated `FutureBuilder`/`StreamBuilder` to separate logic from UI rendering. Ensure expensive operations (O(N log N)) are not in the render loop.
