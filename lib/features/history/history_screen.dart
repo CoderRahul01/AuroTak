@@ -3,13 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:myapp/data/models/check_in.dart';
 import 'package:myapp/data/storage/hive_service.dart';
 
-class HistoryScreen extends StatelessWidget {
+class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final List<CheckIn> checkIns = HiveService().getAllCheckIns();
+  State<HistoryScreen> createState() => _HistoryScreenState();
+}
 
+class _HistoryScreenState extends State<HistoryScreen> {
+  late final List<CheckIn> checkIns;
+
+  @override
+  void initState() {
+    super.initState();
+    // Optimization: Fetch data once in initState instead of every build.
+    // This prevents expensive Hive access and sorting on every frame/rebuild.
+    checkIns = HiveService().getAllCheckIns();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Check-In History'),
