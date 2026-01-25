@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:myapp/main.dart';
+import 'package:provider/provider.dart';
+import 'package:myapp/data/storage/hive_service.dart';
+// We need to mock Hive or init it for test.
+// But AuraTrackApp calls HiveService().init() in main(), not in build.
+// Actually main calls it. AuraTrackApp assumes it's ready?
+// AuraTrackApp uses ThemeProvider.
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('App renders main screen', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    // We need to provide the ThemeProvider since AuraTrackApp expects it?
+    // No, AuraTrackApp creates it?
+    // main.dart:
+    // runApp(ChangeNotifierProvider(create: (_) => ThemeProvider(), child: AuraTrackApp()));
+    // AuraTrackApp uses Consumer<ThemeProvider>.
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // So we need to wrap it.
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => ThemeProvider(),
+        child: const AuraTrackApp(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify that our title is present.
+    expect(find.text('AuraTrack'), findsOneWidget);
+    expect(find.text('Check In'), findsOneWidget);
   });
 }

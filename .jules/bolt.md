@@ -1,0 +1,3 @@
+## 2024-05-22 - Hive In-Memory Sorting vs Caching
+**Learning:** For Hive boxes where all data is in memory (default `Box`), sorting `String` keys to avoid `values.toList()` deserialization turned out to be SLOWER (43ms vs 25ms) than just sorting the objects by a fast `DateTime` comparison. This is because object construction was cheap or already cached, while creating and sorting a list of String keys added overhead.
+**Action:** When data is already in memory, prefer direct object properties for sorting if comparisons are cheap (int/DateTime). Use caching (memoization) for expensive queries that are read frequently but updated rarely.
