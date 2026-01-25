@@ -3,6 +3,7 @@ import 'package:myapp/data/models/check_in.dart';
 
 class HiveService {
   static const String _checkInBoxName = 'checkIns';
+  static final Map<int, List<CheckIn>> _latestCheckInsCache = {};
 
   Future<void> init() async {
     await Hive.initFlutter();
@@ -16,6 +17,7 @@ class HiveService {
     final box = _checkInBox;
     // Use date as key to prevent duplicates for the same day
     await box.put(checkIn.date.toIso8601String().substring(0, 10), checkIn);
+    _latestCheckInsCache.clear();
   }
 
   CheckIn? getCheckInForDate(DateTime date) {
@@ -24,8 +26,15 @@ class HiveService {
   }
 
   List<CheckIn> getLatestCheckIns(int limit) {
+    if (_latestCheckInsCache.containsKey(limit)) {
+      return _latestCheckInsCache[limit]!;
+    }
+
     final box = _checkInBox;
     final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
-    return allCheckIns.take(limit).toList();
+    final result = allCheckIns.take(limit).toList();
+
+    _latestCheckInsCache[limit] = result;
+    return result;
   }
 }

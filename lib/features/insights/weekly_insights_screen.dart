@@ -3,13 +3,24 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:myapp/data/models/check_in.dart';
 import 'package:myapp/data/storage/hive_service.dart';
 
-class WeeklyInsightsScreen extends StatelessWidget {
+class WeeklyInsightsScreen extends StatefulWidget {
   const WeeklyInsightsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final List<CheckIn> recentCheckIns = HiveService().getLatestCheckIns(7).reversed.toList();
+  State<WeeklyInsightsScreen> createState() => _WeeklyInsightsScreenState();
+}
 
+class _WeeklyInsightsScreenState extends State<WeeklyInsightsScreen> {
+  late List<CheckIn> recentCheckIns;
+
+  @override
+  void initState() {
+    super.initState();
+    recentCheckIns = HiveService().getLatestCheckIns(7).reversed.toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Weekly Insights')),
       body: SingleChildScrollView(
@@ -31,7 +42,7 @@ class WeeklyInsightsScreen extends StatelessWidget {
                     maxY: 10,
                     barGroups: _createBarGroups(recentCheckIns),
                     titlesData: FlTitlesData(
-                      leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 28, interval: 2)),
+                      leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 28, interval: 2)),
                       bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
                           showTitles: true,
@@ -46,8 +57,8 @@ class WeeklyInsightsScreen extends StatelessWidget {
                           },
                         ),
                       ),
-                      topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                      rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                     ),
                   ),
                 ),
