@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/data/storage/hive_service.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:myapp/features/checkin/check_in_screen.dart';
 import 'package:myapp/features/insights/weekly_insights_screen.dart';
 
@@ -84,7 +83,7 @@ class AuraTrackApp extends StatelessWidget {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           foregroundColor: Colors.black,
-          backgroundColor: primarySeedColor.shade200,
+          backgroundColor: Colors.blue.shade200,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           textStyle: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w500),
