@@ -23,6 +23,11 @@ class HiveService {
     return box.get(date.toIso8601String().substring(0, 10));
   }
 
+  List<CheckIn> getAllCheckIns() {
+    final box = _checkInBox;
+    return box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
+  }
+
   List<CheckIn> getLatestCheckIns(int limit) {
     final box = _checkInBox;
     final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
