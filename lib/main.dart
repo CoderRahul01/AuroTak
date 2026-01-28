@@ -38,7 +38,7 @@ class AuraTrackApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primarySeedColor = Colors.blue;
+    const MaterialColor primarySeedColor = Colors.blue;
 
     final TextTheme appTextTheme = TextTheme(
       displayLarge: GoogleFonts.poppins(fontSize: 57, fontWeight: FontWeight.bold),
