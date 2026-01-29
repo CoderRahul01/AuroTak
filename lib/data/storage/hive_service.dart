@@ -25,7 +25,15 @@ class HiveService {
 
   List<CheckIn> getLatestCheckIns(int limit) {
     final box = _checkInBox;
-    final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
-    return allCheckIns.take(limit).toList();
+    // Keys are stored as "YYYY-MM-DD" strings, so sorting them gives chronological order.
+    // Optimization: Sort keys (strings) instead of loading and sorting all value objects.
+    // This reduces memory usage and processing time when the number of check-ins is large.
+    final keys = box.keys.cast<String>().toList()..sort((a, b) => b.compareTo(a));
+
+    return keys
+        .take(limit)
+        .map((key) => box.get(key))
+        .whereType<CheckIn>()
+        .toList();
   }
 }
