@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/data/storage/hive_service.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:myapp/features/checkin/check_in_screen.dart';
 import 'package:myapp/features/insights/weekly_insights_screen.dart';
 
@@ -38,7 +37,7 @@ class AuraTrackApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primarySeedColor = Colors.blue;
+    const MaterialColor primarySeedColor = Colors.blue;
 
     final TextTheme appTextTheme = TextTheme(
       displayLarge: GoogleFonts.poppins(fontSize: 57, fontWeight: FontWeight.bold),

@@ -25,7 +25,25 @@ class HiveService {
 
   List<CheckIn> getLatestCheckIns(int limit) {
     final box = _checkInBox;
-    final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
-    return allCheckIns.take(limit).toList();
+    // Keys are YYYY-MM-DD strings, which are naturally sortable.
+    // Fetching and sorting keys is much lighter than loading all value objects.
+    final sortedKeys = box.keys.cast<String>().toList()..sort((a, b) => b.compareTo(a));
+
+    return sortedKeys
+        .take(limit)
+        .map((key) => box.get(key))
+        .whereType<CheckIn>()
+        .toList();
+  }
+
+  List<CheckIn> getAllCheckIns() {
+    final box = _checkInBox;
+    // Sort keys ascending (oldest first) for history charts
+    final sortedKeys = box.keys.cast<String>().toList()..sort((a, b) => a.compareTo(b));
+
+    return sortedKeys
+        .map((key) => box.get(key))
+        .whereType<CheckIn>()
+        .toList();
   }
 }
