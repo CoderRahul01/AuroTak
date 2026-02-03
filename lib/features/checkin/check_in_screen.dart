@@ -16,6 +16,13 @@ class _CheckInScreenState extends State<CheckInScreen> {
   double _mood = 5;
   final TextEditingController _noteController = TextEditingController();
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _noteController.dispose();
+    super.dispose();
+  }
+
   void _saveCheckIn() async {
     final newCheckIn = CheckIn(
       date: DateTime.now(),
