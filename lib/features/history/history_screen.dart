@@ -8,51 +8,56 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<CheckIn> checkIns = HiveService().getAllCheckIns();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Check-In History'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 300,
-              child: LineChart(
-                LineChartData(
-                  lineBarsData: [
-                    _buildLineChartBarData(checkIns, (checkIn) => checkIn.energy, Colors.red),
-                    _buildLineChartBarData(checkIns, (checkIn) => checkIn.focus, Colors.blue),
-                    _buildLineChartBarData(checkIns, (checkIn) => checkIn.mood, Colors.green),
-                  ],
-                  titlesData: const FlTitlesData(
-                    bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
-                    topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+      body: ValueListenableBuilder(
+        valueListenable: HiveService().getCheckInsListenable(),
+        builder: (context, box, _) {
+          final List<CheckIn> checkIns = HiveService().getAllCheckIns();
+
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 300,
+                  child: LineChart(
+                    LineChartData(
+                      lineBarsData: [
+                        _buildLineChartBarData(checkIns, (checkIn) => checkIn.energy, Colors.red),
+                        _buildLineChartBarData(checkIns, (checkIn) => checkIn.focus, Colors.blue),
+                        _buildLineChartBarData(checkIns, (checkIn) => checkIn.mood, Colors.green),
+                      ],
+                      titlesData: const FlTitlesData(
+                        bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
+                        topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                        rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      ),
+                      gridData: const FlGridData(show: true),
+                      borderData: FlBorderData(show: true),
+                    ),
                   ),
-                  gridData: const FlGridData(show: true),
-                  borderData: FlBorderData(show: true),
                 ),
-              ),
+                const SizedBox(height: 20),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: checkIns.length,
+                    itemBuilder: (context, index) {
+                      final checkIn = checkIns[index];
+                      return ListTile(
+                        title: Text(checkIn.date.toIso8601String()),
+                        subtitle: Text('Energy: ${checkIn.energy}, Focus: ${checkIn.focus}, Mood: ${checkIn.mood}'),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: ListView.builder(
-                itemCount: checkIns.length,
-                itemBuilder: (context, index) {
-                  final checkIn = checkIns[index];
-                  return ListTile(
-                    title: Text(checkIn.date.toIso8601String()),
-                    subtitle: Text('Energy: ${checkIn.energy}, Focus: ${checkIn.focus}, Mood: ${checkIn.mood}'),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

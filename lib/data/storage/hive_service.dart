@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:myapp/data/models/check_in.dart';
 
@@ -27,5 +28,17 @@ class HiveService {
     final box = _checkInBox;
     final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
     return allCheckIns.take(limit).toList();
+  }
+
+  /// Returns all check-ins sorted by date.
+  /// Optimization: Sorts keys (which are date strings) first to avoid full object sort.
+  List<CheckIn> getAllCheckIns() {
+    final box = _checkInBox;
+    final keys = box.keys.cast<String>().toList()..sort();
+    return keys.map((key) => box.get(key)!).toList();
+  }
+
+  ValueListenable<Box<CheckIn>> getCheckInsListenable() {
+    return _checkInBox.listenable();
   }
 }
