@@ -23,9 +23,22 @@ class HiveService {
     return box.get(date.toIso8601String().substring(0, 10));
   }
 
+  List<CheckIn> getAllCheckIns() {
+    final box = _checkInBox;
+    return box.values.toList()..sort((a, b) => a.date.compareTo(b.date));
+  }
+
   List<CheckIn> getLatestCheckIns(int limit) {
     final box = _checkInBox;
-    final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
-    return allCheckIns.take(limit).toList();
+    // Optimization: Sort keys (strings) instead of CheckIn objects to avoid
+    // deserializing all items when we only need the latest few.
+    final keys = box.keys.cast<String>().toList()..sort();
+
+    // Take the last 'limit' keys (latest dates) and reverse them (newest first)
+    final latestKeys = keys.length > limit
+        ? keys.sublist(keys.length - limit).reversed
+        : keys.reversed;
+
+    return latestKeys.map((key) => box.get(key)).whereType<CheckIn>().toList();
   }
 }
