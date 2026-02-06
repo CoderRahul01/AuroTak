@@ -28,4 +28,10 @@ class HiveService {
     final allCheckIns = box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
     return allCheckIns.take(limit).toList();
   }
+
+  List<CheckIn> getAllCheckIns() {
+    final box = _checkInBox;
+    final allCheckIns = box.values.toList()..sort((a, b) => a.date.compareTo(b.date));
+    return allCheckIns;
+  }
 }
